@@ -25,6 +25,7 @@ def ask_code(auth_base: str, params: dict) -> str:
 def choose_account(labels) -> str:
     labels = list(labels)
     while True:
-        ans = input(f"어느 계정에 연결할까요? ({'/'.join(labels)}): ").strip().upper()
-        if ans in labels:
+        raw = input(f"어느 계정에 연결할까요? ({'/'.join(labels)}): ").strip()
+        ans = next((a for a in labels if a.lower() == raw.lower()), None)   # 일본 계정은 소문자 (2026-12-05)
+        if ans:
             return ans

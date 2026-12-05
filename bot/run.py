@@ -166,6 +166,9 @@ def process_row(cfg, drive, sheet, row) -> None:
     comment = build_comment(cfg, raw_comment)
     # 인스타는 고정 문구를 항상 사용 (설정이 비어 있으면 공통 댓글)
     ig_comment = (cfg.get("instagram_comment") or "").strip() or comment
+    per = cfg.get("account_instagram_comment") or {}
+    if account in per:   # 계정별 (일본 계정은 "" = 댓글 안 담, 2026-12-05)
+        ig_comment = (per[account] or "").strip()
     text_for_tiktok = ""
     local = is_local_path(v[cols["video"]])  # 텔레그램 /upload 로 들어온 PC 폴더 영상
     try:

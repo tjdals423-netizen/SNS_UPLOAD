@@ -73,8 +73,9 @@ def setup_meta(cfg):
     for p in pages:
         ig = p.get("instagram_business_account") or {}
         print(f"\n페이지: {p['name']}  /  연결된 인스타: @{ig.get('username', '없음')}")
-        ans = input(f"이 페이지는 어느 계정인가요? ({'/'.join(accts)}, 건너뛰려면 Enter): ").strip().upper()
-        if ans not in accts:
+        raw = input(f"이 페이지는 어느 계정인가요? ({'/'.join(accts)}, 건너뛰려면 Enter): ").strip()
+        ans = next((a for a in accts if a.lower() == raw.lower()), None)   # 일본 계정은 소문자 (예전엔 .upper() 라 못 고름)
+        if not ans:
             continue
         update_token("facebook", ans, {"page_id": p["id"], "page_name": p["name"], "page_token": p["access_token"]})
         if ig.get("id"):
