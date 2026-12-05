@@ -74,6 +74,9 @@ account_disabled_platforms: {}   # 예: {C: [tiktok]}
 # 유튜브 설명에 본문(인스타 캡션)을 넣을 계정. 없으면 설명은 빈칸 (예: 레시피를 캡션으로 알려 주는 일본 계정)
 youtube_description_accounts: []   # 예: [hitokufu_gohan, kakushiaji_sweets]
 
+# 계정별 유튜브 영상 언어 (제목·음성). 다른 나라 계정은 꼭 넣어야 그 나라 사람에게 노출이 잘 됨
+youtube_language: {}   # 예: {hitokufu_gohan: ja, kakushiaji_sweets: ja}
+
 # 계정별 인스타 고정 댓글 (instagram_comment 대신). "" 이면 댓글 안 담 (예: 일본 계정)
 account_instagram_comment: {}   # 예: {hitokufu_gohan: ""}
 

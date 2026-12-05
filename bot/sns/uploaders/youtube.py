@@ -34,6 +34,10 @@ def upload(cfg: dict, account: str, path, title: str, description: str = "") -> 
             "selfDeclaredMadeForKids": False,
         },
     }
+    lang = (cfg.get("youtube_language") or {}).get(account)   # 일본 계정은 ja — 제목·음성 언어를 알려 줘야 그 나라에 노출
+    if lang:
+        body["snippet"]["defaultLanguage"] = lang
+        body["snippet"]["defaultAudioLanguage"] = lang
     media = MediaFileUpload(str(path), chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp = None
