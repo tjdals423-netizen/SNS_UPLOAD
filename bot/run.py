@@ -198,7 +198,9 @@ def process_row(cfg, drive, sheet, row) -> None:
             watchdog.beat()
             try:
                 if p == "youtube":
-                    res = youtube.upload(cfg, account, path, text["youtube"])
+                    # 일본 계정은 레시피를 DM 대신 캡션으로 알려 줘서 유튜브 설명에도 본문(캡션)을 넣음 (2026-12-05)
+                    yt_desc = text["instagram"] if account in (cfg.get("youtube_description_accounts") or []) else ""
+                    res = youtube.upload(cfg, account, path, text["youtube"], yt_desc)
                     if comment:
                         youtube.add_pending(account, res, comment)
                         res += f" (댓글: {cfg.get('youtube', {}).get('comment_wait_minutes', 180)}분 안에 공개하면 자동)"

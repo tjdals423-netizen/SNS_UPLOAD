@@ -19,12 +19,14 @@ SLOW_AFTER = 20 * 60       # 20분이 지나면 확인을 SLOW_EVERY 초마다�
 SLOW_EVERY = 180
 
 
-def upload(cfg: dict, account: str, path, title: str) -> str:
+def upload(cfg: dict, account: str, path, title: str, description: str = "") -> str:
+    """description: 영상 설명 (기본 빈칸. 일본 계정은 레시피가 든 캡션 — config 의 youtube_description_accounts)."""
     yt = youtube_service(account)
+    desc = description.replace("<", "").replace(">", "").strip()[:4900]   # 유튜브 설명: 5000자 안, < > 금지
     body = {
         "snippet": {
             "title": title,
-            "description": "",
+            "description": desc,
             "categoryId": str(cfg.get("youtube", {}).get("category_id", "22")),
         },
         "status": {
